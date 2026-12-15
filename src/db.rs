@@ -51,6 +51,9 @@ pub struct Store {
 
 const SCHEMA: &str = r#"
 PRAGMA journal_mode=WAL;
+-- WAL + NORMAL: never corrupts and survives process crashes; only an OS crash or
+-- power loss can drop the last few commits. Avoids one fsync per message.
+PRAGMA synchronous=NORMAL;
 PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS agents(
   project TEXT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL,

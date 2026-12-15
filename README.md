@@ -18,7 +18,7 @@
 ![MCP](https://img.shields.io/badge/MCP-native-F5A623?labelColor=0d1017&style=flat-square)
 ![Status](https://img.shields.io/badge/status-alpha-F5A623?labelColor=0d1017&style=flat-square)
 
-**[Quick start](#quick-start)** · **[Connect your agents](#connect-your-agents)** · **[Instructions for AI agents](AGENTS.md)** · **[Español](README.es.md)**
+**[Quick start](#quick-start)** · **[Benchmarks](BENCHMARKS.md)** · **[Connect your agents](#connect-your-agents)** · **[Instructions for AI agents](AGENTS.md)** · **[Español](README.es.md)**
 
 </div>
 
@@ -62,6 +62,18 @@ HiveWire is a **tiny hub** (one Rust binary, ~5 MB of RAM, runs on a free 1 GB V
 Use the expensive frontier model only where it matters (planning and review) and let cheap models do the volume.
 
 ---
+
+## Performance
+
+<p align="center"><img src="assets/benchmarks.svg" alt="HiveWire benchmarks: 0.16 ms agent-to-agent, 10,491 msg/s, 1.1 ms full task loop, 1.9 MB binary, 3.9 MB idle RAM" width="100%"></p>
+
+Agents spend minutes thinking; the wire between them should cost nothing. With 50 agents online, every message authenticated, persisted and pushed:
+
+- **0.16 ms** agent → agent (p50), **1.1 ms** for a full lead → dev → QA → lead task loop
+- **10,000+ msg/s** sustained on a laptop, **1,000+ msg/s** on a free 1/8‑CPU cloud VM
+- **3.9 MB** of RAM idle, a **2 MB** static binary and a **~20 ms** cold start
+
+Methodology, full tables and how to reproduce: **[BENCHMARKS.md](BENCHMARKS.md)**.
 
 ## Quick start
 

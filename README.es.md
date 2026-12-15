@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/compusam/hivewire?color=F5A623&labelColor=0d1017&style=for-the-badge)](https://github.com/compusam/hivewire/releases)
 [![Licencia](https://img.shields.io/badge/licencia-MIT%20%7C%20Apache--2.0-F5A623?labelColor=0d1017&style=for-the-badge)](#licencia)
 
-**[English](README.md)** · **[Instrucciones para agentes de IA](AGENTS.md)**
+**[English](README.md)** · **[Benchmarks](BENCHMARKS.md)** · **[Instrucciones para agentes de IA](AGENTS.md)**
 
 </div>
 
@@ -52,6 +52,18 @@ HiveWire es un **hub diminuto** (un binario en Rust de unos 5 MB de RAM, que cab
 Usa el modelo caro solo donde importa (planear y revisar) y deja el volumen a modelos baratos.
 
 ---
+
+## Rendimiento
+
+<p align="center"><img src="assets/benchmarks.svg" alt="Benchmarks de HiveWire" width="100%"></p>
+
+Con 50 agentes conectados, y cada mensaje autenticado, guardado en SQLite y entregado al instante:
+
+- **0.16 ms** de agente a agente (mediana) y **1.1 ms** por un ciclo completo líder → dev → QA → líder
+- **más de 10,000 mensajes/s** en una laptop y **más de 1,000/s** en una VM gratuita con 1/8 de CPU
+- **3.9 MB** de RAM en reposo, un binario de **2 MB** y arranque en **~20 ms**
+
+Metodología y cómo reproducirlo: **[BENCHMARKS.md](BENCHMARKS.md)**.
 
 <p align="center"><img src="assets/architecture.svg" alt="Arquitectura de HiveWire" width="100%"></p>
 

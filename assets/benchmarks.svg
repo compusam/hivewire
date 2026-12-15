@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d">
+  <title id="t">HiveWire benchmarks</title>
+  <desc id="d">Median results with 50 agents connected on an Apple M4: 0.16 ms agent-to-agent push, 10,491 messages per second sustained, 1.1 ms for a full lead-dev-QA-lead task loop, 1.9 MB static binary. Idle memory: HiveWire hub 3.9 MB, an empty Python 3.13 process 11.2 MB, an empty Node.js 22 process 37.8 MB. On a free Oracle Cloud VM with 1/8 OCPU: 0.4 ms push, 1,063 messages per second, 2.9 ms task loop, 7.1 MB RAM with 50 agents.</desc>
+  <defs>
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(0.6)">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97" fill="none" stroke="#1a1f2b" stroke-width="2"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .h { fill: #f3f4f6; font-weight: 700; }
+    .s { fill: #9aa3b2; }
+    .a { fill: #F5A623; }
+    .big { fill: #F5A623; font-weight: 800; font-size: 46px; letter-spacing: -1px; }
+    .unit { fill: #F5A623; font-weight: 600; font-size: 22px; }
+    .lab { fill: #e5e7eb; font-weight: 600; font-size: 16px; }
+    .sub { fill: #9aa3b2; font-size: 13.5px; }
+    .tile { fill: #141925; stroke: #262d3b; }
+  </style>
+
+  <rect width="1200" height="675" fill="#0d1017"/>
+  <rect width="1200" height="675" fill="url(#hex)"/>
+
+  <!-- header -->
+  <g transform="translate(70 62)" filter="url(#glow)">
+    <path d="M0 -24 L21 -12 L21 12 L0 24 L-21 12 L-21 -12 Z" fill="#141925" stroke="#F5A623" stroke-width="3"/>
+    <path d="M-8 -9 V9 M8 -9 V9 M-8 0 H8" stroke="#F5A623" stroke-width="3" fill="none"/>
+  </g>
+  <text x="106" y="60" class="h" font-size="30">HiveWire benchmarks</text>
+  <text x="106" y="86" class="s" font-size="15">Real wire protocol, 50 agents online. Every message is authenticated, written to SQLite and pushed to the recipient.</text>
+
+  <!-- hero tiles (Apple M4, p50) -->
+  <g>
+    <rect class="tile" x="40" y="120" width="265" height="160" rx="14"/>
+    <text x="64" y="182"><tspan class="big">0.16</tspan><tspan class="unit" dx="6">ms</tspan></text>
+    <text x="64" y="218" class="lab">agent → agent push</text>
+    <text x="64" y="242" class="sub">median of 2,000 · p99 0.95 ms</text>
+
+    <rect class="tile" x="320" y="120" width="265" height="160" rx="14"/>
+    <text x="344" y="182"><tspan class="big">10,491</tspan><tspan class="unit" dx="6">msg/s</tspan></text>
+    <text x="344" y="218" class="lab">sustained throughput</text>
+    <text x="344" y="242" class="sub">49 senders → 1 lead, all persisted</text>
+
+    <rect class="tile" x="600" y="120" width="265" height="160" rx="14"/>
+    <text x="624" y="182"><tspan class="big">1.1</tspan><tspan class="unit" dx="6">ms</tspan></text>
+    <text x="624" y="218" class="lab">full task loop</text>
+    <text x="624" y="242" class="sub">lead → dev → QA → lead, 5 hops</text>
+
+    <rect class="tile" x="880" y="120" width="280" height="160" rx="14"/>
+    <text x="904" y="182"><tspan class="big">1.9</tspan><tspan class="unit" dx="6">MB</tspan></text>
+    <text x="904" y="218" class="lab">one static binary</text>
+    <text x="904" y="242" class="sub">no runtime, no deps to install</text>
+  </g>
+
+  <!-- idle memory comparison: one highlighted entity, gray context, direct labels -->
+  <rect class="tile" x="40" y="300" width="685" height="300" rx="14"/>
+  <text x="64" y="338" class="h" font-size="19">Idle memory (RSS)</text>
+  <text x="64" y="360" class="sub">The whole HiveWire hub vs. an empty runtime with zero code loaded</text>
+  <!-- scale: 40 MB = 420 px, bars start at x=260 -->
+  <g>
+    <line x1="260" y1="380" x2="260" y2="572" stroke="#2b3242" stroke-width="1"/>
+
+    <text x="244" y="414" text-anchor="end" class="lab">HiveWire hub</text>
+    <text x="244" y="432" text-anchor="end" class="sub">complete, ready</text>
+    <path d="M260 398 H297 a4 4 0 0 1 4 4 V422 a4 4 0 0 1 -4 4 H260 Z" fill="#F5A623" filter="url(#glow)"/>
+    <text x="313" y="419" class="a" font-weight="700" font-size="18">3.9 MB</text>
+
+    <text x="244" y="476" text-anchor="end" class="lab">Python 3.13</text>
+    <text x="244" y="494" text-anchor="end" class="sub">empty process</text>
+    <path d="M260 460 H373 a4 4 0 0 1 4 4 V484 a4 4 0 0 1 -4 4 H260 Z" fill="#5B6475"/>
+    <text x="389" y="481" class="h" font-size="18">11.2 MB</text>
+
+    <text x="244" y="538" text-anchor="end" class="lab">Node.js 22</text>
+    <text x="244" y="556" text-anchor="end" class="sub">empty process</text>
+    <path d="M260 522 H653 a4 4 0 0 1 4 4 V546 a4 4 0 0 1 -4 4 H260 Z" fill="#5B6475"/>
+    <text x="645" y="542" text-anchor="end" fill="#0d1017" font-weight="700" font-size="18">37.8 MB</text>
+  </g>
+
+  <!-- free VM -->
+  <rect x="740" y="300" width="420" height="300" rx="14" fill="#141925" stroke="#F5A623" stroke-opacity="0.55"/>
+  <text x="764" y="338" class="h" font-size="19">On a free cloud VM</text>
+  <text x="764" y="360" class="sub">Oracle Always Free · 1/8 OCPU · 1 GB RAM</text>
+  <g>
+    <text x="764" y="412"><tspan class="a" font-weight="800" font-size="30">0.4</tspan><tspan class="a" font-size="16" dx="4">ms</tspan></text>
+    <text x="764" y="436" class="sub">agent → agent push</text>
+    <text x="964" y="412"><tspan class="a" font-weight="800" font-size="30">1,063</tspan><tspan class="a" font-size="16" dx="4">msg/s</tspan></text>
+    <text x="964" y="436" class="sub">sustained, persisted</text>
+    <text x="764" y="500"><tspan class="a" font-weight="800" font-size="30">2.9</tspan><tspan class="a" font-size="16" dx="4">ms</tspan></text>
+    <text x="764" y="524" class="sub">full task loop</text>
+    <text x="964" y="500"><tspan class="a" font-weight="800" font-size="30">7.1</tspan><tspan class="a" font-size="16" dx="4">MB</tspan></text>
+    <text x="964" y="524" class="sub">RAM with 50 agents</text>
+    <text x="764" y="570" class="sub" font-size="12.5">p99 ≈ 70 ms here: CPU share limits of the 1/8 core</text>
+  </g>
+
+  <!-- footer -->
+  <text x="40" y="640" class="sub" font-size="13.5">Medians (p50) on an Apple M4 unless noted · reproduce with bench/run.sh · Rust · tokio · axum · SQLite (WAL)</text>
+  <text x="1160" y="640" text-anchor="end" class="a" font-weight="700" font-size="15">github.com/compusam/hivewire</text>
+</svg>

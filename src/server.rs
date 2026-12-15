@@ -178,7 +178,10 @@ pub async fn run(bind: &str, db: &str, max_bounces: i64) -> Result<()> {
         .route("/ws", get(ws_handler))
         .route("/health", get(|| async { "ok" }))
         .with_state(hub);
-    let listener = tokio::net::TcpListener::bind(bind).await?;
+    // TCP_NODELAY: messages are small and latency-bound; don't let Nagle batch them.
+    let listener = axum::serve::ListenerExt::tap_io(tokio::net::TcpListener::bind(bind).await?, |tcp| {
+        let _ = tcp.set_nodelay(true);
+    });
     eprintln!("[hivewire] hub listening on {bind} (db: {db})");
     axum::serve(listener, app).await?;
     Ok(())

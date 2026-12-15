@@ -216,7 +216,7 @@ async fn session(
         }
         None => (None, TunnelGuard(None), cfg.hub.clone().unwrap_or_default()),
     };
-    let (ws, _) = tokio::time::timeout(Duration::from_secs(15), tokio_tungstenite::connect_async(&url))
+    let (ws, _) = tokio::time::timeout(Duration::from_secs(15), tokio_tungstenite::connect_async_with_config(&url, None, true))
         .await
         .map_err(|_| anyhow!("timed out connecting to {url}"))??;
     let (mut sink, mut stream) = ws.split();
