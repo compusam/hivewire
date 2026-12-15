@@ -110,9 +110,35 @@ async fn connect(cfg: Option<&str>) -> Result<(HubClient, tokio::sync::mpsc::Unb
     Ok((hub, ev))
 }
 
+async fn shutdown_signal() {
+    use tokio::signal::unix::{signal, SignalKind};
+    let (mut term, mut int, mut hup) = match (
+        signal(SignalKind::terminate()),
+        signal(SignalKind::interrupt()),
+        signal(SignalKind::hangup()),
+    ) {
+        (Ok(a), Ok(b), Ok(c)) => (a, b, c),
+        _ => return std::future::pending().await,
+    };
+    tokio::select! {
+        _ = term.recv() => {}
+        _ = int.recv() => {}
+        _ = hup.recv() => {}
+    }
+}
+
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
+    let result = tokio::select! {
+        r = run(cli) => r,
+        _ = shutdown_signal() => Ok(()),
+    };
+    client::kill_tunnels();
+    result
+}
+
+async fn run(cli: Cli) -> Result<()> {
     let cfg = cli.config.as_deref();
     match cli.cmd {
         Cmd::Server { bind, db, max_bounces } => server::run(&bind, &db, max_bounces).await,

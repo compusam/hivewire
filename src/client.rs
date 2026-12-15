@@ -6,6 +6,7 @@ use futures_util::{SinkExt, StreamExt};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::HashMap;
+use std::sync::Mutex;
 use std::time::Duration;
 use tokio::process::{Child, Command};
 use tokio::sync::{mpsc, oneshot, watch};
@@ -120,6 +121,28 @@ impl HubClient {
     }
 }
 
+/// PIDs of live ssh tunnels, so they can be closed on SIGTERM/SIGINT/SIGHUP
+/// (signals end the process without running destructors).
+static TUNNEL_PIDS: Mutex<Vec<u32>> = Mutex::new(Vec::new());
+
+/// Terminates every ssh tunnel this process opened.
+pub fn kill_tunnels() {
+    let pids: Vec<u32> = std::mem::take(&mut *TUNNEL_PIDS.lock().unwrap());
+    for pid in pids {
+        let _ = std::process::Command::new("kill").arg("-TERM").arg(pid.to_string()).status();
+    }
+}
+
+/// Unregisters a tunnel PID when its session ends (the child is killed on drop).
+struct TunnelGuard(Option<u32>);
+impl Drop for TunnelGuard {
+    fn drop(&mut self) {
+        if let Some(pid) = self.0 {
+            TUNNEL_PIDS.lock().unwrap().retain(|p| *p != pid);
+        }
+    }
+}
+
 fn free_port() -> Result<u16> {
     Ok(std::net::TcpListener::bind("127.0.0.1:0")?.local_addr()?.port())
 }
@@ -137,6 +160,9 @@ async fn open_tunnel(t: &Tunnel) -> Result<(Child, String)> {
     // never stdout: in channel mode stdout carries the MCP protocol.
     cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).kill_on_drop(true);
     let mut child = cmd.spawn().context("could not run ssh")?;
+    if let Some(pid) = child.id() {
+        TUNNEL_PIDS.lock().unwrap().push(pid);
+    }
     for _ in 0..75 {
         if let Some(status) = child.try_wait()? {
             bail!("ssh exited ({status})");
@@ -182,12 +208,13 @@ async fn session(
     ev_tx: &mpsc::UnboundedSender<Value>,
     w_tx: &watch::Sender<Option<Value>>,
 ) -> Result<()> {
-    let (_child, url) = match &cfg.tunnel {
+    let (_child, _guard, url) = match &cfg.tunnel {
         Some(t) => {
             let (c, u) = open_tunnel(t).await?;
-            (Some(c), u)
+            let guard = TunnelGuard(c.id());
+            (Some(c), guard, u)
         }
-        None => (None, cfg.hub.clone().unwrap_or_default()),
+        None => (None, TunnelGuard(None), cfg.hub.clone().unwrap_or_default()),
     };
     let (ws, _) = tokio::time::timeout(Duration::from_secs(15), tokio_tungstenite::connect_async(&url))
         .await

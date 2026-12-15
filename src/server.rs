@@ -180,10 +180,6 @@ pub async fn run(bind: &str, db: &str, max_bounces: i64) -> Result<()> {
         .with_state(hub);
     let listener = tokio::net::TcpListener::bind(bind).await?;
     eprintln!("[hivewire] hub listening on {bind} (db: {db})");
-    axum::serve(listener, app)
-        .with_graceful_shutdown(async {
-            let _ = tokio::signal::ctrl_c().await;
-        })
-        .await?;
+    axum::serve(listener, app).await?;
     Ok(())
 }
