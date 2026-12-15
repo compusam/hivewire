@@ -4,7 +4,7 @@
 
 ### One hive. Many AIs. Zero copy‑paste.
 
-*The real‑time wire that lets **Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes** and any MCP agent<br>work on **the same project at the same time**, from **different machines**, taking turns automatically.*
+*The real‑time wire that lets **Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes** and any MCP agent work on **the same project at the same time**, from **different machines**, taking turns automatically.*
 
 <br>
 

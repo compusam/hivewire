@@ -4,7 +4,7 @@
 
 ### Una colmena. Muchas IAs. Cero copiar y pegar.
 
-*El cable en tiempo real que permite que **Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes** y cualquier agente MCP<br>trabajen **en el mismo proyecto al mismo tiempo**, desde **máquinas distintas**, turnándose solos.*
+*El cable en tiempo real que permite que **Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes** y cualquier agente MCP trabajen **en el mismo proyecto al mismo tiempo**, desde **máquinas distintas**, turnándose solos.*
 
 <br>
 
