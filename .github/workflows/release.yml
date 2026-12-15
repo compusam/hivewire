@@ -9,25 +9,29 @@ jobs:
     strategy:
       matrix:
         include:
-          - { os: ubuntu-24.04,     target: x86_64-unknown-linux-musl,  musl: true }
-          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, musl: true }
-          - { os: macos-latest,     target: aarch64-apple-darwin }
-          - { os: macos-latest,     target: x86_64-apple-darwin }
+          - { name: linux-x86_64,  os: ubuntu-24.04,     targets: x86_64-unknown-linux-musl,  musl: true }
+          - { name: linux-aarch64, os: ubuntu-24.04-arm, targets: aarch64-unknown-linux-musl, musl: true }
+          # Both macOS binaries come from ONE Apple Silicon runner (x86_64 is cross-compiled):
+          # hosted macOS capacity is scarce and a second macOS job kept getting cancelled.
+          - { name: macos,         os: macos-latest,     targets: aarch64-apple-darwin x86_64-apple-darwin }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: matrix.musl
         run: sudo apt-get update && sudo apt-get install -y musl-tools
-      - run: rustup target add ${{ matrix.target }}
-      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - run: rustup target add ${{ matrix.targets }}
       - run: |
           mkdir dist
-          cp target/${{ matrix.target }}/release/hivewire dist/hivewire
-          tar -C dist -czf hivewire-${{ matrix.target }}.tar.gz hivewire
+          for t in ${{ matrix.targets }}; do
+            cargo build --release --locked --target "$t"
+            mkdir "dist/$t" && cp "target/$t/release/hivewire" "dist/$t/hivewire"
+            tar -C "dist/$t" -czf "hivewire-$t.tar.gz" hivewire
+          done
+          ls -la hivewire-*.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: hivewire-${{ matrix.target }}
-          path: hivewire-${{ matrix.target }}.tar.gz
+          name: hivewire-${{ matrix.name }}
+          path: hivewire-*.tar.gz
   publish:
     needs: build
     runs-on: ubuntu-24.04
