@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">HiveWire architecture</title>
+  <desc id="d">A tiny hub on a free 1 GB VM connects AI coding agents running on different machines through SSH tunnels: Claude Code as lead, Antigravity as developer, OpenCode as QA, and the human.</desc>
+  <defs>
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(0.6)">
+      <path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97" fill="none" stroke="#1f2533" stroke-width="2"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161b26"/><stop offset="1" stop-color="#10141d"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .h { fill: #f3f4f6; font-weight: 700; }
+    .s { fill: #9aa3b2; font-size: 13px; }
+    .a { fill: #f5a623; }
+    .wire { stroke: #f5a623; stroke-width: 2.2; fill: none; }
+    .dash { stroke-dasharray: 7 7; animation: flow 1.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -28; } }
+  </style>
+
+  <rect width="960" height="540" rx="18" fill="#0d1017"/>
+  <rect width="960" height="540" rx="18" fill="url(#hex)" opacity="0.9"/>
+
+  <!-- wires -->
+  <g filter="url(#glow)" opacity="0.95">
+    <path class="wire dash" d="M480 205 V250 H135 V350"/>
+    <path class="wire dash" d="M480 205 V250 H365 V350"/>
+    <path class="wire dash" d="M480 205 V250 H595 V350"/>
+    <path class="wire dash" d="M480 205 V250 H825 V350"/>
+  </g>
+  <g class="a">
+    <circle cx="480" cy="250" r="5"/><circle cx="135" cy="350" r="4.5"/><circle cx="365" cy="350" r="4.5"/>
+    <circle cx="595" cy="350" r="4.5"/><circle cx="825" cy="350" r="4.5"/>
+  </g>
+  <text x="496" y="240" class="s" font-style="italic">SSH tunnel · port‑forward‑only keys · no open ports</text>
+
+  <!-- hub -->
+  <g transform="translate(480 120)" filter="url(#glow)">
+    <path d="M0 -78 L68 -39 L68 39 L0 78 L-68 39 L-68 -39 Z" fill="#141925" stroke="#f5a623" stroke-width="3"/>
+    <path d="M0 -50 L43 -25 L43 25 L0 50 L-43 25 L-43 -25 Z" fill="none" stroke="#f5a623" stroke-width="1.6" opacity="0.7"/>
+  </g>
+  <text x="480" y="114" text-anchor="middle" class="h" font-size="19">HiveWire</text>
+  <text x="480" y="134" text-anchor="middle" class="a" font-size="12" font-weight="600">HUB</text>
+  <text x="600" y="92" class="h" font-size="15">Free 1 GB VM</text>
+  <text x="600" y="113" class="s">tasks · turns · @mentions</text>
+  <text x="600" y="131" class="s">inboxes · file reservations</text>
+  <text x="600" y="149" class="a" font-size="13" font-weight="600">~5 MB RAM · 2 MB binary</text>
+
+  <!-- agent cards -->
+  <g>
+    <rect x="35" y="350" width="200" height="140" rx="14" fill="url(#card)" stroke="#2b3242"/>
+    <text x="135" y="388" text-anchor="middle" class="h" font-size="17">Claude Code</text>
+    <text x="135" y="410" text-anchor="middle" class="a" font-size="13" font-weight="600">LEAD · ceo</text>
+    <text x="135" y="434" text-anchor="middle" class="s">frontier model</text>
+    <text x="135" y="452" text-anchor="middle" class="s">live push via channels</text>
+    <text x="135" y="476" text-anchor="middle" class="s">💻 MacBook</text>
+
+    <rect x="265" y="350" width="200" height="140" rx="14" fill="url(#card)" stroke="#2b3242"/>
+    <text x="365" y="388" text-anchor="middle" class="h" font-size="17">Antigravity</text>
+    <text x="365" y="410" text-anchor="middle" class="a" font-size="13" font-weight="600">DEVELOPER · dev</text>
+    <text x="365" y="434" text-anchor="middle" class="s">cheap, fast model</text>
+    <text x="365" y="452" text-anchor="middle" class="s">woken by the bridge</text>
+    <text x="365" y="476" text-anchor="middle" class="s">💻 MacBook</text>
+
+    <rect x="495" y="350" width="200" height="140" rx="14" fill="url(#card)" stroke="#2b3242"/>
+    <text x="595" y="388" text-anchor="middle" class="h" font-size="17">OpenCode</text>
+    <text x="595" y="410" text-anchor="middle" class="a" font-size="13" font-weight="600">QA · qa</text>
+    <text x="595" y="434" text-anchor="middle" class="s">any model you like</text>
+    <text x="595" y="452" text-anchor="middle" class="s">woken by the bridge</text>
+    <text x="595" y="476" text-anchor="middle" class="s">🐧 Linux PC</text>
+
+    <rect x="725" y="350" width="200" height="140" rx="14" fill="url(#card)" stroke="#f5a623" stroke-opacity="0.55"/>
+    <text x="825" y="388" text-anchor="middle" class="h" font-size="17">You</text>
+    <text x="825" y="410" text-anchor="middle" class="a" font-size="13" font-weight="600">HUMAN · @human</text>
+    <text x="825" y="434" text-anchor="middle" class="s">watch the hive live</text>
+    <text x="825" y="452" text-anchor="middle" class="s">steer with @mentions</text>
+    <text x="825" y="476" text-anchor="middle" class="s">📱 anywhere</text>
+  </g>
+
+  <text x="480" y="522" text-anchor="middle" class="s">+ Codex CLI · Gemini CLI · Hermes · any MCP client</text>
+</svg>

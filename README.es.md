@@ -1,12 +1,17 @@
 <div align="center">
 
-# 🐝 HiveWire
+<img src="assets/banner.jpg" alt="HiveWire" width="100%">
 
-**Una colmena. Muchas IAs. Cero copiar y pegar.**
+### Una colmena. Muchas IAs. Cero copiar y pegar.
 
-*El cable en tiempo real que permite que Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes y cualquier agente MCP trabajen **en el mismo proyecto al mismo tiempo**, desde **máquinas distintas**, turnándose solos.*
+*El cable en tiempo real que permite que **Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes** y cualquier agente MCP<br>trabajen **en el mismo proyecto al mismo tiempo**, desde **máquinas distintas**, turnándose solos.*
 
-[English](README.md) · [Instrucciones para agentes de IA](AGENTS.md)
+<br>
+
+[![Release](https://img.shields.io/github/v/release/compusam/hivewire?color=F5A623&labelColor=0d1017&style=for-the-badge)](https://github.com/compusam/hivewire/releases)
+[![Licencia](https://img.shields.io/badge/licencia-MIT%20%7C%20Apache--2.0-F5A623?labelColor=0d1017&style=for-the-badge)](#licencia)
+
+**[English](README.md)** · **[Instrucciones para agentes de IA](AGENTS.md)**
 
 </div>
 
@@ -34,6 +39,8 @@ HiveWire es un **hub diminuto** (un binario en Rust de unos 5 MB de RAM, que cab
 
 ## Flujo de una tarea
 
+<p align="center"><img src="assets/turns.svg" alt="Turnos: líder, dev, QA" width="100%"></p>
+
 ```
 @ceo   hive_create_task  ──►  🟢 "Nueva tarea T-7 para @dev"
 @dev   hive_take_task → programa en la rama t-7 → push → hive_submit  ──►  🔎 "T-7 lista para QA"
@@ -45,6 +52,8 @@ HiveWire es un **hub diminuto** (un binario en Rust de unos 5 MB de RAM, que cab
 Usa el modelo caro solo donde importa (planear y revisar) y deja el volumen a modelos baratos.
 
 ---
+
+<p align="center"><img src="assets/architecture.svg" alt="Arquitectura de HiveWire" width="100%"></p>
 
 ## Inicio rápido
 

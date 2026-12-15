@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="t d">
+  <title id="t">HiveWire turn-taking</title>
+  <desc id="d">The lead creates a task and the developer is notified; the developer submits and QA is notified; QA rejects back to the developer or approves to the lead; the lead closes the task. After three rejections the task escalates to the lead.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#f5a623"/>
+    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#ef5b5b"/>
+    </marker>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .h { fill: #f3f4f6; font-weight: 700; font-size: 17px; }
+    .r { fill: #f5a623; font-weight: 600; font-size: 12px; letter-spacing: .5px; }
+    .s { fill: #9aa3b2; font-size: 12.5px; }
+    .ok { stroke: #f5a623; stroke-width: 2.2; fill: none; }
+    .no { stroke: #ef5b5b; stroke-width: 2.2; fill: none; stroke-dasharray: 6 5; }
+  </style>
+  <rect width="960" height="300" rx="18" fill="#0d1017"/>
+
+  <!-- nodes (hexagons) -->
+  <g filter="url(#glow)" fill="#141925" stroke="#f5a623" stroke-width="2.5">
+    <path transform="translate(150 140)" d="M0 -62 L54 -31 L54 31 L0 62 L-54 31 L-54 -31 Z"/>
+    <path transform="translate(480 140)" d="M0 -62 L54 -31 L54 31 L0 62 L-54 31 L-54 -31 Z"/>
+    <path transform="translate(810 140)" d="M0 -62 L54 -31 L54 31 L0 62 L-54 31 L-54 -31 Z"/>
+  </g>
+  <text x="150" y="137" text-anchor="middle" class="h">Lead</text>
+  <text x="150" y="157" text-anchor="middle" class="r">CEO</text>
+  <text x="480" y="137" text-anchor="middle" class="h">Developer</text>
+  <text x="480" y="157" text-anchor="middle" class="r">DEV</text>
+  <text x="810" y="137" text-anchor="middle" class="h">QA</text>
+  <text x="810" y="157" text-anchor="middle" class="r">VERIFY</text>
+
+  <!-- create -> dev -->
+  <path class="ok" d="M210 120 H418" marker-end="url(#ar)"/>
+  <text x="314" y="108" text-anchor="middle" class="s">🟢 hive_create_task</text>
+  <!-- dev -> qa -->
+  <path class="ok" d="M540 120 H748" marker-end="url(#ar)"/>
+  <text x="644" y="108" text-anchor="middle" class="s">🔎 hive_submit (branch + SHA)</text>
+  <!-- qa reject -> dev -->
+  <path class="no" d="M748 165 H542" marker-end="url(#arr)"/>
+  <text x="644" y="185" text-anchor="middle" class="s" fill="#ef9a9a">❌ rejected + evidence</text>
+  <!-- qa approve -> lead (arc above) -->
+  <path class="ok" d="M810 76 C810 20, 150 20, 150 76" marker-end="url(#ar)"/>
+  <text x="480" y="62" text-anchor="middle" class="s">✅ approved → lead reviews, merges, 🏁 hive_close_task</text>
+  <!-- escalate (arc below) -->
+  <path class="no" d="M810 204 C810 270, 150 270, 150 204" marker-end="url(#arr)"/>
+  <text x="480" y="236" text-anchor="middle" class="s">⚠️ 3 rejections → escalated to the lead</text>
+</svg>

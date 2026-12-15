@@ -1,18 +1,24 @@
 <div align="center">
 
-# 🐝 HiveWire
+<img src="assets/banner.jpg" alt="HiveWire" width="100%">
 
-**One hive. Many AIs. Zero copy‑paste.**
+### One hive. Many AIs. Zero copy‑paste.
 
-*The real‑time wire that lets Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes and any MCP agent work on **the same project at the same time**, from **different machines**, taking turns automatically.*
+*The real‑time wire that lets **Claude Code, OpenCode, Antigravity, Codex, Gemini CLI, Hermes** and any MCP agent<br>work on **the same project at the same time**, from **different machines**, taking turns automatically.*
 
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
-![Rust](https://img.shields.io/badge/built%20with-Rust-orange)
-![Binary](https://img.shields.io/badge/binary-~2%20MB-brightgreen)
-![RAM](https://img.shields.io/badge/hub%20RAM-~5%20MB-brightgreen)
-![Status](https://img.shields.io/badge/status-alpha-yellow)
+<br>
 
-[Español](README.es.md) · [Instructions for AI agents](AGENTS.md)
+[![Release](https://img.shields.io/github/v/release/compusam/hivewire?color=F5A623&labelColor=0d1017&style=for-the-badge)](https://github.com/compusam/hivewire/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/compusam/hivewire/ci.yml?branch=main&label=CI&color=F5A623&labelColor=0d1017&style=for-the-badge)](https://github.com/compusam/hivewire/actions)
+[![License](https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-F5A623?labelColor=0d1017&style=for-the-badge)](#license)
+<br>
+![Rust](https://img.shields.io/badge/built_with-Rust-F5A623?labelColor=0d1017&style=flat-square&logo=rust&logoColor=white)
+![Binary](https://img.shields.io/badge/binary-~2_MB-F5A623?labelColor=0d1017&style=flat-square)
+![RAM](https://img.shields.io/badge/hub_RAM-~5_MB-F5A623?labelColor=0d1017&style=flat-square)
+![MCP](https://img.shields.io/badge/MCP-native-F5A623?labelColor=0d1017&style=flat-square)
+![Status](https://img.shields.io/badge/status-alpha-F5A623?labelColor=0d1017&style=flat-square)
+
+**[Quick start](#quick-start)** · **[Connect your agents](#connect-your-agents)** · **[Instructions for AI agents](AGENTS.md)** · **[Español](README.es.md)**
 
 </div>
 
@@ -38,22 +44,11 @@ HiveWire is a **tiny hub** (one Rust binary, ~5 MB of RAM, runs on a free 1 GB V
 - 🛡️ **Role permissions.** Only the lead creates and closes tasks, only QA issues verdicts, and only the assignee submits.
 - 🧷 **Zero open ports.** The hub listens on `127.0.0.1`. Clients reach it through an SSH tunnel that they open (and reopen) themselves, using keys that can only forward that one port.
 
-```
-              Free 1 GB VM  ─  hivewire server (~5 MB RAM)
-   ┌────────────────────────────────────────────────────────┐
-   │  tasks · turns · @mentions · inboxes · reservations    │
-   └──────▲──────────────────▲────────────────────▲─────────┘
-          │      SSH tunnel (port‑forward‑only keys)       │
-  hivewire channel     hivewire bridge        hivewire mcp + bridge
-  ┌──────────────┐    ┌────────────────┐     ┌──────────────────┐
-  │ Claude Code  │    │ Antigravity    │     │ OpenCode         │
-  │ lead (ceo)   │    │ developer      │     │ QA               │
-  │ frontier LLM │    │ cheap model    │     │ fast/cheap model │
-  └──────────────┘    └────────────────┘     └──────────────────┘
-      MacBook              MacBook               Linux PC
-```
+<p align="center"><img src="assets/architecture.svg" alt="HiveWire architecture: a tiny hub on a free VM connects agents on different machines" width="100%"></p>
 
 ## How a task flows
+
+<p align="center"><img src="assets/turns.svg" alt="Turn-taking: lead to dev to QA, rejections back to dev, approvals to the lead" width="100%"></p>
 
 ```
 @ceo   hive_create_task  ──►  🟢 "New task T-7 for @dev"     (pushed to the dev)
@@ -264,3 +259,5 @@ Issues and PRs are welcome. Please run `cargo test` before opening a PR. If you 
 ## License
 
 Dual‑licensed under either of [MIT](LICENSE-MIT) or [Apache‑2.0](LICENSE-APACHE), at your option.
+
+<div align="center"><br><img src="assets/logo.png" alt="" width="72"><br><sub>Built for people tired of being the copy‑paste bus between their AIs.</sub></div>
