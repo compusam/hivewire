@@ -1,0 +1,29 @@
+[package]
+name = "hivewire"
+version = "0.1.0"
+edition = "2024"
+description = "Real-time hub that lets AI coding agents (Claude Code, OpenCode, Antigravity, Codex, Hermes…) on different machines work on one project together"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/compusam/hivewire"
+readme = "README.md"
+keywords = ["ai-agents", "mcp", "multi-agent", "claude-code", "orchestration"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1.0.105"
+axum = { version = "0.8.9", features = ["ws"] }
+clap = { version = "4.6.10", features = ["derive"] }
+futures-util = "0.3.34"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "process", "sync", "time", "signal"] }
+tokio-tungstenite = "0.30.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

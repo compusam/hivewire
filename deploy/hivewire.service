@@ -1,0 +1,29 @@
+[Unit]
+Description=HiveWire - real-time hub for AI coding agents
+After=network.target
+
+[Service]
+User=hivewire-hub
+Group=hivewire-hub
+ExecStart=/usr/local/bin/hivewire server --bind 127.0.0.1:7700 --db /var/lib/hivewire/hivewire.db
+Restart=on-failure
+RestartSec=3
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/hivewire
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

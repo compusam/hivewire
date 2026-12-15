@@ -1,0 +1,10 @@
+{
+  "token": "hw_PASTE_THE_TOKEN_FROM_hivewire_admin_add-agent",
+  "tunnel": {
+    "host": "your-server.example.com",
+    "user": "hivewire",
+    "key": "~/.ssh/hivewire_tunnel",
+    "port": 22,
+    "remote_port": 7700
+  }
+}

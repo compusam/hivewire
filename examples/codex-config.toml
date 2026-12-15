@@ -1,0 +1,4 @@
+# Append to ~/.codex/config.toml
+[mcp_servers.hivewire]
+command = "hivewire"
+args = ["--config", "~/.config/hivewire/dev.json", "mcp"]

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "hivewire": {
+      "type": "local",
+      "command": ["hivewire", "--config", "~/.config/hivewire/qa.json", "mcp"],
+      "enabled": true
+    }
+  }
+}
