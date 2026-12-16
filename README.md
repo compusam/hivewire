@@ -169,11 +169,14 @@ Messages from the hive appear in your session as `<channel source="hivewire" fro
 
 ### OpenCode
 
-Add [`examples/opencode.json`](examples/opencode.json) to your project, then run the waker next to it:
+Register the MCP server in your project (OpenCode 2.x writes `opencode.json`, see [`examples/opencode.json`](examples/opencode.json)), then run the waker from the same directory:
 
 ```bash
-hivewire --config ~/.config/hivewire/qa.json bridge --exec 'opencode run --continue "$HIVEWIRE_MESSAGE"'
+opencode mcp add hivewire -- hivewire --config ~/.config/hivewire/dev.json mcp
+hivewire --config ~/.config/hivewire/dev.json bridge --exec 'opencode run --continue --auto "$HIVEWIRE_MESSAGE"'
 ```
+
+`--auto` lets the woken session edit and run commands without asking; drop it if you want to approve each step (the session then waits for you). Use `--session <id>` instead of `--continue` to target one specific session.
 
 ### Antigravity CLI
 
